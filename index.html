@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Oaks Academy — Childcare in Roseville, CA</title>
+<meta name="description" content="Little Oaks Academy — a warm, licensed home childcare in Roseville, CA for children ages 2–5. Small groups, learning through play, art & sensory development, home-cooked meals. Now enrolling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7EF;
+    --cream-2:#F3ECDD;
+    --olive:#5E6E2E;
+    --olive-dark:#4A5724;
+    --green:#7A8B3A;
+    --brown:#7A4A2B;
+    --brown-dark:#5C3720;
+    --acorn:#C8721E;
+    --gold:#E0A800;
+    --ink:#3a3327;
+    --muted:#6f6859;
+    --white:#ffffff;
+    --shadow:0 10px 30px rgba(90,70,40,.12);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{line-height:1.15;color:var(--brown-dark)}
+  .script{font-family:'Dancing Script',cursive}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+  .heart{color:var(--gold)}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,247,239,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(120,90,50,.12);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand .logo{width:48px;height:48px;flex:none}
+  .brand-name{font-family:'Dancing Script',cursive;font-size:30px;font-weight:700;color:var(--olive);line-height:1}
+  .brand-sub{font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .menu{display:flex;gap:22px}
+  .menu a{text-decoration:none;font-weight:700;color:var(--brown-dark);font-size:15px}
+  .menu a:hover{color:var(--acorn)}
+  .lang{display:flex;background:var(--cream-2);border-radius:999px;padding:3px;gap:2px}
+  .lang button{
+    border:0;background:transparent;cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:13px;color:var(--muted);
+    padding:6px 11px;border-radius:999px;transition:.15s;
+  }
+  .lang button.active{background:var(--olive);color:#fff}
+  .burger{display:none;border:0;background:transparent;cursor:pointer;padding:6px}
+  .burger span{display:block;width:24px;height:2px;background:var(--brown-dark);margin:5px 0;border-radius:2px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden}
+  .hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:64px 0 56px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--cream-2);color:var(--olive-dark);font-weight:800;font-size:13px;padding:8px 16px;border-radius:999px;margin-bottom:18px}
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(122,139,58,.2)}
+  .hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+  .hero h1 .g{color:var(--green)}
+  .hero p.lead{font-size:18px;color:var(--muted);margin:18px 0 28px;max-width:520px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;transition:.18s}
+  .btn-primary{background:var(--olive);color:#fff;box-shadow:var(--shadow)}
+  .btn-primary:hover{background:var(--olive-dark);transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--brown-dark);border:2px solid var(--cream-2)}
+  .btn-ghost:hover{border-color:var(--olive);color:var(--olive)}
+  .hero-art{position:relative;display:flex;justify-content:center}
+  .hero-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:30px;width:100%;max-width:420px;text-align:center;border:1px solid rgba(120,90,50,.08)}
+  .hero-card .big-acorn{width:130px;height:130px;margin:0 auto 6px}
+  .pill{display:inline-block;background:var(--olive);color:#fff;font-weight:800;padding:8px 20px;border-radius:999px;font-size:15px;margin-top:6px}
+  .hero-stats{display:flex;justify-content:center;gap:0;margin-top:22px}
+  .hero-stats div{flex:1;padding:0 8px}
+  .hero-stats .n{font-size:26px;font-weight:800;color:var(--acorn);font-family:'Nunito'}
+  .hero-stats .l{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+  .hero-stats .sep{flex:none;width:1px;background:var(--cream-2);padding:0}
+
+  /* ---------- Section ---------- */
+  section{padding:62px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 44px}
+  .sec-head .eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:3px;font-size:13px}
+  .sec-head h2{font-size:clamp(28px,4vw,38px);margin:8px 0 10px}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow);border:1px solid rgba(120,90,50,.06);transition:.2s}
+  .card:hover{transform:translateY(-4px)}
+  .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:var(--cream-2)}
+  .ic svg{width:28px;height:28px}
+  .card h3{font-size:20px;margin-bottom:7px}
+  .card p{color:var(--muted);font-size:15px}
+
+  .alt{background:linear-gradient(180deg,#fff, #FBF7EF)}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .info{background:#fff;border:2px solid var(--cream-2);border-radius:var(--radius);padding:26px;text-align:center}
+  .info svg{width:34px;height:34px;margin-bottom:10px}
+  .info .t{font-weight:800;color:var(--brown-dark);font-size:15px;text-transform:uppercase;letter-spacing:1px}
+  .info .v{font-size:26px;font-weight:800;color:var(--olive);margin-top:2px}
+  .info .v small{display:block;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:1px}
+
+  .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+  .chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--cream-2);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--brown-dark)}
+  .chip svg{width:20px;height:20px;color:var(--olive)}
+
+  /* ---------- Enroll ---------- */
+  .enroll-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch}
+  .enroll-info{background:var(--olive);color:#fff;border-radius:var(--radius);padding:38px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+  .enroll-info h2{color:#fff;font-size:30px}
+  .enroll-info p{color:rgba(255,255,255,.9);margin:14px 0 22px}
+  .enroll-info .contact{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+  .enroll-info .contact a{display:flex;align-items:center;gap:13px;text-decoration:none;color:#fff;font-weight:800;font-size:18px}
+  .enroll-info .contact .ci{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
+  .enroll-info .contact .ci svg{width:21px;height:21px}
+  .enroll-info .contact small{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:1px}
+  .form-card{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);border:1px solid rgba(120,90,50,.08)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:800;font-size:13px;color:var(--brown-dark);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    padding:12px 14px;border:2px solid var(--cream-2);border-radius:14px;background:var(--cream);transition:.15s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--olive);background:#fff}
+  .field textarea{resize:vertical;min-height:84px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-card .btn-primary{width:100%;justify-content:center;margin-top:6px}
+  .form-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+  .form-status{margin-top:14px;padding:12px;border-radius:12px;font-weight:700;text-align:center;display:none}
+  .form-status.ok{display:block;background:#e8f0d6;color:var(--olive-dark)}
+  .form-status.err{display:block;background:#f6e0d6;color:#9a3a17}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--brown-dark);color:#f3ece1;padding:46px 0 26px}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px;align-items:flex-start}
+  .foot-brand .brand-name{color:#fff}
+  .foot-brand p{color:rgba(255,255,255,.7);max-width:300px;margin-top:10px;font-size:14px}
+  .foot-col h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+  .foot-col a{display:block;color:rgba(255,255,255,.78);text-decoration:none;font-size:15px;margin-bottom:8px}
+  .foot-col a:hover{color:var(--gold)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;text-align:center;font-size:13px;color:rgba(255,255,255,.6)}
+  .tagline-bar{background:var(--olive-dark);color:#fff;text-align:center;font-weight:700;padding:13px;font-size:15px}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:880px){
+    .hero-inner{grid-template-columns:1fr;gap:34px}
+    .hero-art{order:-1}
+    .features{grid-template-columns:1fr 1fr}
+    .info-grid{grid-template-columns:1fr}
+    .enroll-wrap{grid-template-columns:1fr}
+    .menu{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--cream);padding:18px 22px;gap:16px;box-shadow:var(--shadow)}
+  }
+  @media(max-width:560px){
+    .features{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .brand-name{font-size:24px}
+    .nav-right{gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M40 8c-6 2-10 7-12 13" stroke="#7A4A2B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M28 22c-3-8-11-12-19-11 2 8 9 13 17 13" fill="#8FB14A"/>
+        <path d="M30 20c2-7 9-12 17-12-1 7-7 12-15 13" fill="#6E8C34"/>
+        <ellipse cx="24" cy="44" rx="11" ry="13" fill="#C8721E"/>
+        <path d="M13 36c0-4 5-7 11-7s11 3 11 7c0 3-5 5-11 5s-11-2-11-5z" fill="#9C5A28"/>
+        <ellipse cx="42" cy="46" rx="9" ry="11" fill="#7FA53C"/>
+        <path d="M33 40c0-3 4-6 9-6s9 3 9 6c0 2-4 4-9 4s-9-2-9-4z" fill="#9C5A28"/>
+      </svg>
+      <span>
+        <span class="brand-name">Little Oaks</span>
+        <span class="brand-sub">Academy</span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <nav class="menu" id="menu">
+        <a href="#about" data-i="nav_about">About</a>
+        <a href="#features" data-i="nav_program">Program</a>
+        <a href="#details" data-i="nav_details">Details</a>
+        <a href="#enroll" data-i="nav_enroll">Enroll</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="uk">УКР</button>
+        <button data-lang="ru">РУС</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== HERO ===== -->
+<section class="hero" style="padding-top:0">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge"><span class="dot"></span><span data-i="hero_badge">Now enrolling · Spots available</span></span>
+      <h1 data-i="hero_title">Where little hearts <span class="g">grow &amp; flourish</span> <span class="heart">♥</span></h1>
+      <p class="lead" data-i="hero_lead">A warm, caring and inspiring place where children feel safe, loved, and joyfully learn something new every day.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#enroll" data-i="hero_cta1">Reserve a spot</a>
+        <a class="btn btn-ghost" href="tel:+12799005646" data-i="hero_cta2">Call 279-900-5646</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-card">
+        <svg class="big-acorn" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14c-12 4-20 14-23 27" stroke="#7A4A2B" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M52 42C46 26 30 18 12 20c3 16 18 26 35 26" fill="#8FB14A"/>
+          <path d="M56 38c4-15 18-25 35-25-2 15-15 25-31 27" fill="#6E8C34"/>
+          <ellipse cx="46" cy="84" rx="22" ry="26" fill="#C8721E"/>
+          <ellipse cx="46" cy="84" rx="22" ry="26" fill="url(#g)"/>
+          <path d="M24 68c0-7 10-13 22-13s22 6 22 13c0 5-10 9-22 9s-22-4-22-9z" fill="#9C5A28"/>
+          <ellipse cx="84" cy="88" rx="18" ry="22" fill="#7FA53C"/>
+          <path d="M66 76c0-6 8-11 18-11s18 5 18 11c0 4-8 7-18 7s-18-3-18-7z" fill="#9C5A28"/>
+          <defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#E89A3C"/><stop offset="100%" stop-color="#B45E16"/></radialGradient></defs>
+        </svg>
+        <div class="pill" data-i="hero_pill">Play · Learn · Grow</div>
+        <div class="hero-stats">
+          <div><div class="n">2–5</div><div class="l" data-i="stat_age">Years old</div></div>
+          <div class="sep"></div>
+          <div><div class="n">1:5</div><div class="l" data-i="stat_ratio">Small groups</div></div>
+          <div class="sep"></div>
+          <div><div class="n">★</div><div class="l" data-i="stat_licensed">Licensed</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="alt">
+  <div class="wrap sec-head">
+    <span class="eyebrow" data-i="about_eyebrow">Welcome to Little Oaks</span>
+    <h2 data-i="about_title">A second home for your child</h2>
+    <p data-i="about_text">Little Oaks Academy is a licensed home childcare in Roseville, CA. In our cozy, Montessori-inspired space, every child receives warmth, attention, and the freedom to explore. We nurture little minds and help build a bright future — one playful day at a time.</p>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="feat_eyebrow">Our program</span>
+      <h2 data-i="feat_title">Everything your little one needs</h2>
+    </div>
+    <div class="features">
+      <div class="card">
+        <div class="ic" style="background:#e7eed6"><svg viewBox="0 0 24 24" fill="none" stroke="#6E8C34" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.3"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5M14.5 18.5c.3-2 1.7-3.2 4-3.2 2 0 3.2 1 3.5 2.7"/></svg></div>
+        <h3 data-i="f1_t">Small groups</h3>
+        <p data-i="f1_d">Maximum attention and care for every single child.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:#fbe7d3"><svg viewBox="0 0 24 24" fill="#E0A800"><path d="M12 21s-7-4.4-9.5-8.6C.7 9.3 2.2 5.5 5.6 5.5c2 0 3.3 1.2 4.4 2.6 1.1-1.4 2.4-2.6 4.4-2.6 3.4 0 4.9 3.8 3.1 6.9C19 16.6 12 21 12 21z"/></svg></div>
+        <h3 data-i="f2_t">Safe &amp; loving</h3>
+        <p data-i="f2_d">Care, warmth and support, every single day.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:#e7eed6"><svg viewBox="0 0 24 24" fill="none" stroke="#6E8C34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2M12 6c2-1.5 4.5-2 8-2v13c-3.5 0-6 .5-8 2M12 6v13"/></svg></div>
+        <h3 data-i="f3_t">Learning through play</h3>
+        <p data-i="f3_d">Age-appropriate activities that inspire and engage.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:#fbe7d3"><svg viewBox="0 0 24 24" fill="none" stroke="#C8721E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2 0-1.5 1-2 2.5-2H18a3 3 0 003-3c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.2" fill="#C8721E"/><circle cx="12" cy="8" r="1.2" fill="#C8721E"/><circle cx="16" cy="11" r="1.2" fill="#C8721E"/></svg></div>
+        <h3 data-i="f4_t">Art &amp; sensory</h3>
+        <p data-i="f4_d">Creativity, imagination and self-expression.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:#e7eed6"><svg viewBox="0 0 24 24" fill="none" stroke="#6E8C34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c0-3 2-5 5-5 0 4-2 6-5 6zM12 21c0-6-2-9-7-9 0 6 3 9 7 9zM12 21v-7"/></svg></div>
+        <h3 data-i="f5_t">Home-cooked meals</h3>
+        <p data-i="f5_d">Healthy, tasty and balanced food made with love.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:#fbe7d3"><svg viewBox="0 0 24 24" fill="none" stroke="#C8721E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></div>
+        <h3 data-i="f6_t">Clean, modern space</h3>
+        <p data-i="f6_d">A Montessori-style, safe and cozy environment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAILS ===== -->
+<section id="details" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="det_eyebrow">At a glance</span>
+      <h2 data-i="det_title">The essentials</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C8721E" stroke-width="2"><circle cx="12" cy="9" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>
+        <div class="t" data-i="det_age_t">Age</div>
+        <div class="v">2–5 <small data-i="det_age_s">years</small></div>
+      </div>
+      <div class="info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E8C34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div class="t" data-i="det_loc_t">Location</div>
+        <div class="v" style="font-size:22px">Roseville, CA</div>
+      </div>
+      <div class="info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E0A800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l4-1 11-11-3-3L4 17l-1 4z"/><path d="M14 6l3 3"/></svg>
+        <div class="t" data-i="det_focus_t">Focus</div>
+        <div class="v" style="font-size:18px" data-i="det_focus_v">Growth through art &amp; creativity</div>
+      </div>
+    </div>
+    <div class="trust">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="chip_lic">Licensed &amp; insured · #313627953</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span data-i="chip_exp">Experienced educators</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-4 4-4 8 0 12 4-4 4-8 0-12zM12 21v-6"/></svg><span data-i="chip_grow">Play · Learn · Grow</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENROLL ===== -->
+<section id="enroll">
+  <div class="wrap enroll-wrap">
+    <div class="enroll-info">
+      <h2 data-i="enr_title">Ready to join Little Oaks?</h2>
+      <p data-i="enr_text">We'd love to meet you and your child. Send a quick request and we'll get back to you about availability and a visit.</p>
+      <div class="contact">
+        <a href="tel:+12799005646">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
+          <span><small data-i="enr_call">Call or text</small>279-900-5646</span>
+        </a>
+        <a href="mailto:hello@littleoaksacademy.com">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span><small data-i="enr_email">Email</small>hello@littleoaksacademy.com</span>
+        </a>
+        <a href="#" style="cursor:default">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><small data-i="enr_loc">Location</small>Roseville, California</span>
+        </a>
+      </div>
+    </div>
+
+    <form class="form-card" id="enrollForm">
+      <!-- Web3Forms: replace the access_key value with your own free key from https://web3forms.com -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New enrollment request — Little Oaks Academy">
+      <input type="hidden" name="from_name" value="Little Oaks Website">
+      <input type="checkbox" name="botcheck" style="display:none">
+
+      <div class="field">
+        <label data-i="lbl_parent">Parent / guardian name</label>
+        <input type="text" name="parent_name" required data-ph="ph_parent" placeholder="Your full name">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label data-i="lbl_phone">Phone</label>
+          <input type="tel" name="phone" required data-ph="ph_phone" placeholder="(279) 000-0000">
+        </div>
+        <div class="field">
+          <label data-i="lbl_email">Email</label>
+          <input type="email" name="email" required placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label data-i="lbl_child">Child's age</label>
+          <select name="child_age" required>
+            <option value="" data-i="opt_select">Select…</option>
+            <option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i="lbl_start">Preferred start</label>
+          <input type="text" name="start_date" data-ph="ph_start" placeholder="e.g. September">
+        </div>
+      </div>
+      <div class="field">
+        <label data-i="lbl_msg">Message (optional)</label>
+        <textarea name="message" data-ph="ph_msg" placeholder="Tell us a little about your child…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" data-i="btn_submit">Send enrollment request</button>
+      <div class="form-status" id="formStatus"></div>
+      <p class="form-note" data-i="form_note">We typically reply within 24 hours.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="brand-name" style="font-family:'Dancing Script',cursive;font-size:30px">Little Oaks</span>
+      <span class="brand-sub" style="display:block;color:rgba(255,255,255,.6);letter-spacing:4px;font-size:10px;text-transform:uppercase">Academy</span>
+      <p data-i="foot_about">A warm, licensed home childcare in Roseville, CA. Nurturing little minds, building a bright future.</p>
+    </div>
+    <div class="foot-col">
+      <h4 data-i="foot_explore">Explore</h4>
+      <a href="#about" data-i="nav_about">About</a>
+      <a href="#features" data-i="nav_program">Program</a>
+      <a href="#details" data-i="nav_details">Details</a>
+      <a href="#enroll" data-i="nav_enroll">Enroll</a>
+    </div>
+    <div class="foot-col">
+      <h4 data-i="foot_contact">Contact</h4>
+      <a href="tel:+12799005646">279-900-5646</a>
+      <a href="mailto:hello@littleoaksacademy.com">hello@littleoaksacademy.com</a>
+      <a href="#">Roseville, CA</a>
+      <a href="#" data-i="foot_license">License #313627953</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">© <span id="yr"></span> Little Oaks Academy · <span data-i="foot_rights">All rights reserved.</span></div>
+</footer>
+<div class="tagline-bar"><span class="heart">♥</span> <span data-i="tagline">Nurturing little minds. Building a bright future.</span> <span class="heart">♥</span></div>
+
+<script>
+/* ---------------- Translations ---------------- */
+const I18N = {
+  en:{
+    nav_about:"About",nav_program:"Program",nav_details:"Details",nav_enroll:"Enroll",
+    hero_badge:"Now enrolling · Spots available",
+    hero_title:'Where little hearts <span class="g">grow &amp; flourish</span> <span class="heart">♥</span>',
+    hero_lead:"A warm, caring and inspiring place where children feel safe, loved, and joyfully learn something new every day.",
+    hero_cta1:"Reserve a spot",hero_cta2:"Call 279-900-5646",hero_pill:"Play · Learn · Grow",
+    stat_age:"Years old",stat_ratio:"Small groups",stat_licensed:"Licensed",
+    about_eyebrow:"Welcome to Little Oaks",about_title:"A second home for your child",
+    about_text:"Little Oaks Academy is a licensed home childcare in Roseville, CA. In our cozy, Montessori-inspired space, every child receives warmth, attention, and the freedom to explore. We nurture little minds and help build a bright future — one playful day at a time.",
+    feat_eyebrow:"Our program",feat_title:"Everything your little one needs",
+    f1_t:"Small groups",f1_d:"Maximum attention and care for every single child.",
+    f2_t:"Safe &amp; loving",f2_d:"Care, warmth and support, every single day.",
+    f3_t:"Learning through play",f3_d:"Age-appropriate activities that inspire and engage.",
+    f4_t:"Art &amp; sensory",f4_d:"Creativity, imagination and self-expression.",
+    f5_t:"Home-cooked meals",f5_d:"Healthy, tasty and balanced food made with love.",
+    f6_t:"Clean, modern space",f6_d:"A Montessori-style, safe and cozy environment.",
+    det_eyebrow:"At a glance",det_title:"The essentials",
+    det_age_t:"Age",det_age_s:"years",det_loc_t:"Location",det_focus_t:"Focus",det_focus_v:"Growth through art &amp; creativity",
+    chip_lic:"Licensed &amp; insured · #313627953",chip_exp:"Experienced educators",chip_grow:"Play · Learn · Grow",
+    enr_title:"Ready to join Little Oaks?",
+    enr_text:"We'd love to meet you and your child. Send a quick request and we'll get back to you about availability and a visit.",
+    enr_call:"Call or text",enr_email:"Email",enr_loc:"Location",
+    lbl_parent:"Parent / guardian name",lbl_phone:"Phone",lbl_email:"Email",lbl_child:"Child's age",
+    lbl_start:"Preferred start",lbl_msg:"Message (optional)",opt_select:"Select…",
+    btn_submit:"Send enrollment request",form_note:"We typically reply within 24 hours.",
+    ph_parent:"Your full name",ph_phone:"(279) 000-0000",ph_start:"e.g. September",ph_msg:"Tell us a little about your child…",
+    foot_about:"A warm, licensed home childcare in Roseville, CA. Nurturing little minds, building a bright future.",
+    foot_explore:"Explore",foot_contact:"Contact",foot_license:"License #313627953",foot_rights:"All rights reserved.",
+    tagline:"Nurturing little minds. Building a bright future.",
+    st_ok:"Thank you! Your request has been sent. We'll be in touch soon.",
+    st_err:"Something went wrong. Please call us at 279-900-5646.",
+    st_cfg:"Form not configured yet. Please call or text 279-900-5646."
+  },
+  uk:{
+    nav_about:"Про нас",nav_program:"Програма",nav_details:"Деталі",nav_enroll:"Запис",
+    hero_badge:"Триває набір · Є вільні місця",
+    hero_title:'Де ростуть і <span class="g">розквітають</span> маленькі серця <span class="heart">♥</span>',
+    hero_lead:"Тепле, турботливе й надихаюче місце, де діти почуваються в безпеці, улюбленими і з радістю щодня вчаться чомусь новому.",
+    hero_cta1:"Забронювати місце",hero_cta2:"Телефон 279-900-5646",hero_pill:"Граємо · Вчимося · Ростемо",
+    stat_age:"Років",stat_ratio:"Малі групи",stat_licensed:"Ліцензія",
+    about_eyebrow:"Ласкаво просимо",about_title:"Другий дім для вашої дитини",
+    about_text:"Little Oaks Academy — ліцензований домашній дитячий садок у Roseville, Каліфорнія. У нашому затишному просторі в стилі Монтессорі кожна дитина отримує тепло, увагу та свободу досліджувати світ. Ми виховуємо маленькі уми й допомагаємо будувати світле майбутнє — день за днем, з радістю.",
+    feat_eyebrow:"Наша програма",feat_title:"Усе, що потрібно вашій дитині",
+    f1_t:"Невелика група",f1_d:"Максимум уваги та турботи для кожної дитини.",
+    f2_t:"Безпечно й з любов'ю",f2_d:"Турбота, тепло та підтримка щодня.",
+    f3_t:"Навчання через гру",f3_d:"Розвиваючі заняття за віком, що надихають і захоплюють.",
+    f4_t:"Арт і сенсорика",f4_d:"Творчість, уява та самовираження.",
+    f5_t:"Домашнє харчування",f5_d:"Корисні, смачні та збалансовані страви з любов'ю.",
+    f6_t:"Чистий сучасний простір",f6_d:"Безпечне й затишне середовище у стилі Монтессорі.",
+    det_eyebrow:"Коротко",det_title:"Головне",
+    det_age_t:"Вік",det_age_s:"років",det_loc_t:"Локація",det_focus_t:"Напрям",det_focus_v:"Розвиток через творчість і арт",
+    chip_lic:"Ліцензія та страховка · №313627953",chip_exp:"Досвідчені педагоги",chip_grow:"Граємо · Вчимося · Ростемо",
+    enr_title:"Готові приєднатися до Little Oaks?",
+    enr_text:"Ми будемо раді познайомитися з вами та вашою дитиною. Залиште заявку — і ми зв'яжемося щодо вільних місць та візиту.",
+    enr_call:"Дзвоніть або пишіть",enr_email:"Пошта",enr_loc:"Локація",
+    lbl_parent:"Ім'я батьків / опікуна",lbl_phone:"Телефон",lbl_email:"Ел. пошта",lbl_child:"Вік дитини",
+    lbl_start:"Бажаний початок",lbl_msg:"Повідомлення (необов'язково)",opt_select:"Оберіть…",
+    btn_submit:"Надіслати заявку",form_note:"Зазвичай відповідаємо протягом 24 годин.",
+    ph_parent:"Ваше повне ім'я",ph_phone:"(279) 000-0000",ph_start:"напр. вересень",ph_msg:"Розкажіть трохи про вашу дитину…",
+    foot_about:"Тепле, ліцензоване домашнє виховання у Roseville, Каліфорнія. Виховуємо маленькі уми, будуємо світле майбутнє.",
+    foot_explore:"Розділи",foot_contact:"Контакти",foot_license:"Ліцензія №313627953",foot_rights:"Усі права захищені.",
+    tagline:"Виховуємо маленькі уми. Будуємо світле майбутнє.",
+    st_ok:"Дякуємо! Вашу заявку надіслано. Ми скоро зв'яжемося з вами.",
+    st_err:"Сталася помилка. Будь ласка, зателефонуйте 279-900-5646.",
+    st_cfg:"Форму ще не налаштовано. Зателефонуйте або напишіть 279-900-5646."
+  },
+  ru:{
+    nav_about:"О нас",nav_program:"Программа",nav_details:"Детали",nav_enroll:"Запись",
+    hero_badge:"Открыт набор · Есть свободные места",
+    hero_title:'Где растут и <span class="g">развиваются</span> маленькие сердца <span class="heart">♥</span>',
+    hero_lead:"Тёплое, заботливое и вдохновляющее место, где дети чувствуют себя в безопасности, любимыми и с радостью учатся чему-то новому каждый день.",
+    hero_cta1:"Забронировать место",hero_cta2:"Звонить 279-900-5646",hero_pill:"Играем · Учимся · Растём",
+    stat_age:"Лет",stat_ratio:"Малые группы",stat_licensed:"Лицензия",
+    about_eyebrow:"Добро пожаловать",about_title:"Второй дом для вашего ребёнка",
+    about_text:"Little Oaks Academy — лицензированный домашний детский сад в Roseville, Калифорния. В нашем уютном пространстве в стиле Монтессори каждый ребёнок получает тепло, внимание и свободу познавать мир. Мы воспитываем маленькие умы и помогаем строить светлое будущее — день за днём, с радостью.",
+    feat_eyebrow:"Наша программа",feat_title:"Всё, что нужно вашему малышу",
+    f1_t:"Небольшая группа",f1_d:"Максимум внимания и заботы каждому ребёнку.",
+    f2_t:"Безопасно и с любовью",f2_d:"Забота, тепло и поддержка каждый день.",
+    f3_t:"Обучение через игру",f3_d:"Развивающие занятия по возрасту, которые увлекают.",
+    f4_t:"Арт и сенсорика",f4_d:"Творчество, воображение и самовыражение.",
+    f5_t:"Домашнее питание",f5_d:"Полезные, вкусные и сбалансированные блюда с любовью.",
+    f6_t:"Чистое современное пространство",f6_d:"Безопасная и уютная среда в стиле Монтессори.",
+    det_eyebrow:"Коротко",det_title:"Главное",
+    det_age_t:"Возраст",det_age_s:"лет",det_loc_t:"Локация",det_focus_t:"Направление",det_focus_v:"Развитие через творчество и арт",
+    chip_lic:"Лицензия и страховка · №313627953",chip_exp:"Опытные педагоги",chip_grow:"Играем · Учимся · Растём",
+    enr_title:"Готовы присоединиться к Little Oaks?",
+    enr_text:"Будем рады познакомиться с вами и вашим ребёнком. Оставьте заявку — и мы свяжемся с вами о свободных местах и визите.",
+    enr_call:"Звоните или пишите",enr_email:"Почта",enr_loc:"Локация",
+    lbl_parent:"Имя родителя / опекуна",lbl_phone:"Телефон",lbl_email:"Эл. почта",lbl_child:"Возраст ребёнка",
+    lbl_start:"Желаемое начало",lbl_msg:"Сообщение (необязательно)",opt_select:"Выберите…",
+    btn_submit:"Отправить заявку",form_note:"Обычно отвечаем в течение 24 часов.",
+    ph_parent:"Ваше полное имя",ph_phone:"(279) 000-0000",ph_start:"напр. сентябрь",ph_msg:"Расскажите немного о вашем ребёнке…",
+    foot_about:"Тёплый, лицензированный домашний детский сад в Roseville, Калифорния. Воспитываем маленькие умы, строим светлое будущее.",
+    foot_explore:"Разделы",foot_contact:"Контакты",foot_license:"Лицензия №313627953",foot_rights:"Все права защищены.",
+    tagline:"Воспитываем маленькие умы. Строим светлое будущее.",
+    st_ok:"Спасибо! Ваша заявка отправлена. Мы скоро свяжемся с вами.",
+    st_err:"Что-то пошло не так. Пожалуйста, позвоните 279-900-5646.",
+    st_cfg:"Форма ещё не настроена. Позвоните или напишите 279-900-5646."
+  }
+};
+const HTMLDOC = {en:"en",uk:"uk",ru:"ru"};
+let LANG = (navigator.language||"en").slice(0,2);
+if(!I18N[LANG]) LANG = (LANG==="be"||LANG==="kk") ? "ru" : "en";
+
+function apply(lang){
+  LANG = lang;
+  const t = I18N[lang];
+  document.documentElement.lang = HTMLDOC[lang];
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const k = el.getAttribute('data-i');
+    if(t[k]!==undefined) el.innerHTML = t[k];
+  });
+  document.querySelectorAll('[data-ph]').forEach(el=>{
+    const k = el.getAttribute('data-ph');
+    if(t[k]!==undefined) el.setAttribute('placeholder', t[k]);
+  });
+  document.querySelectorAll('.lang button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lang===lang);
+  });
+}
+document.querySelectorAll('.lang button').forEach(b=>{
+  b.addEventListener('click',()=>apply(b.dataset.lang));
+});
+apply(LANG);
+
+/* mobile menu */
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+/* year */
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* form submit (Web3Forms) */
+const form=document.getElementById('enrollForm'),status=document.getElementById('formStatus');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const t=I18N[LANG];
+  const key=form.querySelector('[name=access_key]').value;
+  if(!key || key==="YOUR_WEB3FORMS_ACCESS_KEY"){
+    status.className="form-status err";status.textContent=t.st_cfg;return;
+  }
+  status.className="form-status";status.style.display="block";status.textContent="…";
+  try{
+    const data=Object.fromEntries(new FormData(form));
+    const res=await fetch("https://api.web3forms.com/submit",{
+      method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify(data)
+    });
+    const j=await res.json();
+    if(j.success){status.className="form-status ok";status.textContent=t.st_ok;form.reset();apply(LANG);}
+    else{status.className="form-status err";status.textContent=t.st_err;}
+  }catch(err){status.className="form-status err";status.textContent=t.st_err;}
+});
+</script>
+</body>
+</html>
